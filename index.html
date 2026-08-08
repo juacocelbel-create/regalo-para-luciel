@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luciel ✦ Joaquín</title>
+<style>
+:root{
+  --violet:#8b5cf6; --blue:#38bdf8; --pink:#f0abfc;
+  --bg:#030014; --glass:rgba(15,10,45,.62);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+  color:#fff;background:var(--bg);overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-3;
+  background:
+    radial-gradient(circle at 15% 20%,rgba(139,92,246,.32),transparent 30%),
+    radial-gradient(circle at 85% 70%,rgba(56,189,248,.22),transparent 28%),
+    linear-gradient(180deg,#02000b,#07001c 55%,#02000b);
+}
+.stars,.stars:before,.stars:after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%,#fff,transparent),
+    radial-gradient(1px 1px at 40% 70%,#fff,transparent),
+    radial-gradient(2px 2px at 70% 20%,#fff,transparent),
+    radial-gradient(1px 1px at 85% 55%,#fff,transparent),
+    radial-gradient(2px 2px at 55% 88%,#fff,transparent),
+    radial-gradient(1px 1px at 10% 80%,#fff,transparent);
+  background-size:320px 320px;
+  animation:drift 18s linear infinite;
+}
+.stars:before{opacity:.5;transform:scale(1.5);animation-duration:28s}
+.stars:after{opacity:.3;transform:scale(2);animation-duration:40s}
+@keyframes drift{to{transform:translateY(-320px)}}
+
+section{min-height:100vh;padding:80px 22px;display:flex;align-items:center;justify-content:center}
+.card{
+  width:min(920px,100%);padding:34px;border:1px solid rgba(255,255,255,.13);
+  background:var(--glass);backdrop-filter:blur(14px);border-radius:30px;
+  box-shadow:0 0 70px rgba(139,92,246,.14);
+}
+.hero{text-align:center}
+.badge{
+  display:inline-block;padding:8px 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.18);color:#ddd;margin-bottom:20px;
+}
+h1{
+  font-size:clamp(54px,12vw,110px);line-height:.95;
+  background:linear-gradient(90deg,#c084fc,#67e8f9,#f0abfc);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 35px rgba(139,92,246,.3);
+}
+h2{font-size:clamp(30px,6vw,52px);margin-bottom:22px}
+p{font-size:18px;line-height:1.8;color:#e9e5f5}
+.sub{margin:20px auto;max-width:720px}
+.btn{
+  border:0;border-radius:999px;padding:14px 22px;margin:10px;
+  color:#fff;background:linear-gradient(90deg,var(--violet),#2563eb);
+  cursor:pointer;font-size:16px;box-shadow:0 0 25px rgba(99,102,241,.3);
+  transition:.25s;
+}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.scroll{margin-top:25px;opacity:.7}
+.timeline{
+  border-left:2px solid rgba(139,92,246,.5);padding-left:22px;margin-top:25px
+}
+.timeline p{margin:16px 0}
+.quote{
+  margin-top:25px;padding:22px;border-radius:20px;
+  background:linear-gradient(135deg,rgba(139,92,246,.16),rgba(56,189,248,.08));
+  border:1px solid rgba(255,255,255,.1);font-style:italic;
+}
+.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.unit{
+  padding:20px 10px;border-radius:20px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.09)
+}
+.unit b{display:block;font-size:34px;color:#c4b5fd}
+.unit span{color:#aaa}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:25px}
+.gallery img{
+  width:100%;height:320px;object-fit:cover;border-radius:22px;
+  border:1px solid rgba(255,255,255,.1);transition:.4s;
+}
+.gallery img:hover{transform:scale(1.025);box-shadow:0 0 35px rgba(56,189,248,.18)}
+.gallery img:nth-child(1){grid-column:span 2;height:440px}
+.secret{display:none;text-align:center}
+.secret.show{display:block;animation:pop .8s ease}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.heart{
+  position:fixed;bottom:-30px;z-index:5;pointer-events:none;
+  animation:float 6s linear forwards;font-size:20px
+}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+footer{text-align:center;padding:35px;color:#aaa}
+@media(max-width:650px){
+  .card{padding:24px 18px}
+  .counter{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:1fr}
+  .gallery img,.gallery img:nth-child(1){grid-column:auto;height:330px}
+}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+
+<section class="hero">
+  <div class="card">
+    <div class="badge">7 de julio de 2025 ✦ para siempre</div>
+    <h1>Luciel<br>♡<br>Joaquín</h1>
+    <p class="sub">
+      Hay historias que empiezan de una forma inesperada.
+      La nuestra empezó con una partida de UNO... y unos cuantos +4. 🎴
+    </p>
+    <button class="btn" onclick="go('historia')">Entrar a nuestra historia ✦</button>
+    <button class="btn" onclick="toggleMusic()">🎵 Activar ADMV</button>
+    <p class="scroll">↓ sigue bajando ↓</p>
+  </div>
+</section>
+
+<section id="historia">
+  <div class="card">
+    <h2>Cómo empezó todo 🌌</h2>
+    <div class="timeline">
+      <p>
+        Yo estaba pasando por un momento difícil. Unos amigos nos invitaron
+        a jugar UNO y dije que sí.
+      </p>
+      <p>
+        Y entonces estabas tú.
+      </p>
+      <p>
+        Te miré a los ojos y sentí que había algo diferente.
+        Mientras todos estaban jugando, yo solo podía pensar en ti.
+      </p>
+      <p>
+        Te veía como si tuvieras una luz más brillante que el sol.
+      </p>
+      <p>
+        Y claro... yo también tenía una estrategia muy importante:
+        tirarte +4 para hacerte enojar y después sonreírte. 😂❤️
+      </p>
+    </div>
+    <div class="quote">
+      "Entre todas las estrellas del universo, de alguna manera terminé
+      encontrando la mía."
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>Desde aquel 7 de julio ⏳</h2>
+    <p>Y el tiempo sigue corriendo...</p>
+    <div class="counter">
+      <div class="unit"><b id="days">0</b><span>días</span></div>
+      <div class="unit"><b id="hours">0</b><span>horas</span></div>
+      <div class="unit"><b id="mins">0</b><span>minutos</span></div>
+      <div class="unit"><b id="secs">0</b><span>segundos</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>Mis recuerdos favoritos 📸</h2>
+    <p>7 momentos, una historia y una persona que quiero seguir teniendo a mi lado.</p>
+    <div class="gallery">
+      <img src="foto1.jpg" alt="Recuerdo 1">
+      <img src="foto2.jpg" alt="Recuerdo 2">
+      <img src="foto3.jpg" alt="Recuerdo 3">
+      <img src="foto4.jpg" alt="Recuerdo 4">
+      <img src="foto5.jpg" alt="Recuerdo 5">
+      <img src="foto6.jpg" alt="Recuerdo 6">
+      <img src="foto7.jpg" alt="Recuerdo 7">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>Para ti, Luciel 💜</h2>
+    <p>
+      Te amo sin importar las veces que discutamos,
+      sin importar lo difícil que sean las cosas.
+      Mi corazón es tuyo, mi vida te la dedico a ti.
+    </p>
+    <br>
+    <p>
+      No prometo que todo será perfecto, pero sí quiero seguir
+      caminando contigo, aprendiendo, riéndonos, discutiendo por
+      los +4 y volviendo a encontrarnos.
+    </p>
+    <br>
+    <p><strong>Te amo.</strong> 💜💙</p>
+  </div>
+</section>
+
+<section>
+  <div class="card" style="text-align:center">
+    <h2>🎁 Hay algo más...</h2>
+    <p>Creo que todavía no te he dicho lo más importante.</p>
+    <button class="btn" onclick="reveal()">Abrir mi última pregunta ❤️</button>
+    <div id="secret" class="secret">
+      <h2 style="margin-top:30px">Una vida junto a ti<br>sería lo único que quisiera pedir. 💜</h2>
+      <p>¿Te quedarías conmigo para descubrir todas las estrellas que nos faltan?</p>
+      <div style="font-size:45px;margin-top:20px">🌌 💜 💙 🌌</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Hecho por Joaquín, para Luciel · 7 de julio de 2025 ✦
+</footer>
+
+<!--
+  MÚSICA:
+  Por derechos de autor no incluyo la canción en el proyecto.
+  Si tienes el archivo de audio que puedes usar legalmente, llámalo:
+  musica.mp3 y súbelo junto a este index.html.
+-->
+<audio id="music" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const start = new Date(2025, 6, 7, 0, 0, 0);
+
+function updateCounter(){
+  let diff = Math.max(0, Date.now() - start.getTime());
+  let total = Math.floor(diff/1000);
+  document.getElementById('days').textContent = Math.floor(total/86400);
+  document.getElementById('hours').textContent = Math.floor(total%86400/3600);
+  document.getElementById('mins').textContent = Math.floor(total%3600/60);
+  document.getElementById('secs').textContent = total%60;
+}
+setInterval(updateCounter,1000);
+updateCounter();
+
+function go(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+function toggleMusic(){
+  const m=document.getElementById('music');
+  if(m.paused) m.play().catch(()=>alert('Sube un archivo llamado musica.mp3 al repositorio para activar la música.'));
+  else m.pause();
+}
+
+function reveal(){
+  document.getElementById('secret').classList.add('show');
+  for(let i=0;i<30;i++) setTimeout(createHeart,i*80);
+}
+
+function createHeart(){
+  const h=document.createElement('div');
+  h.className='heart';
+  h.textContent=Math.random()>.5?'💜':'💙';
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(14+Math.random()*28)+'px';
+  h.style.animationDuration=(4+Math.random()*3)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+}
+setInterval(createHeart,900);
+</script>
+</body>
+</html>
